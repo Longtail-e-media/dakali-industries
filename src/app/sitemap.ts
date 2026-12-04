@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
-import { getBlogs, getSubpackages, getArticles, getServices, getOffers } from '@/lib/data';
+import { getSubpackages, getArticles, getServices, getOffers, getMenuItems } from '@/lib/data';
+import type { NavItem } from '@/types';
 import { CATEGORY_IDS, SITE_URL } from '@/config/site';
 
 const BASE_URL = SITE_URL;
@@ -34,27 +35,22 @@ function extractSlugsByCategory(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // 1. Static pages — ordered by crawl priority
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: BASE_URL,                          lastModified: new Date(), changeFrequency: 'monthly', priority: 1.0 },
-    { url: `${BASE_URL}/accommodations`,      lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/offers`,              lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.9 },
-    { url: `${BASE_URL}/meeting-events`,      lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.8 },
-    { url: `${BASE_URL}/dining-bar`,          lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/blog`,                lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.8 },
-    { url: `${BASE_URL}/contact-us`,          lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/about-us`,            lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/gallery`,             lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/facilities`,          lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/reviews`,             lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.6 },
-    { url: `${BASE_URL}/virtual-tour`,        lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE_URL}/work-with-us`,         lastModified: new Date(), changeFrequency: 'monthly', priority: 0.4 },
-    { url: `${BASE_URL}/faq`,                lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
-  ];
+  // 1. Pages come from the CMS header + footer menus (internal links only),
+  // so adding/removing a menu item updates the sitemap without a code change.
+  const [header, footer] = await Promise.all([getMenuItems(1), getMenuItems(2)]);
+  const flatten = (items: NavItem[]): NavItem[] => items.flatMap(i => [i, ...flatten(i.subLinks ?? [])]);
+  const menuPaths = [...flatten(header), ...flatten(footer)]
+    .filter(i => i.link && String(i.linktype) !== '1' && !/^(https?:|#|mailto:|tel:)/.test(i.link))
+    .map(i => '/' + i.link.replace(/^\//, ''));
+  const staticPages: MetadataRoute.Sitemap = ['', ...menuPaths].map(path => ({
+    url: `${BASE_URL}${path === '/' ? '' : path}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: path === '' || path === '/' ? 1.0 : 0.8,
+  }));
 
   // 2. Fetch dynamic content in parallel
-  const [blogs, subpackages, articles, services, offers] = await Promise.all([
-    getBlogs(),
+  const [subpackages, articles, services, offers] = await Promise.all([
     getSubpackages(),
     getArticles(),
     getServices(),
@@ -63,19 +59,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // fetchAPI swallows errors and returns null — surface that so an empty
   // dynamic section isn't mistaken for "no content".
-  const sources = { blogs, subpackages, articles, services, offers };
+  const sources = { subpackages, articles, services, offers };
   for (const [name, value] of Object.entries(sources)) {
     if (!value || (Array.isArray(value) && value.length === 0)) {
       console.warn(`[sitemap] "${name}" returned no data; its URLs are missing from the sitemap`);
     }
   }
-
-  const blogEntries: MetadataRoute.Sitemap = (blogs ?? []).filter(p => p.slug).map((post) => ({
-    url: `${BASE_URL}/blog/${post.slug.replace(/^\//, '')}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  }));
 
   // Served at /offers/[slug]; the API returns an array or an id-keyed object.
   const offerList: any[] = Array.isArray(offers) ? offers : Object.values(offers || {});
@@ -87,9 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   // Prefixes match the route folders under src/app/(main)/.
-  const roomEntries = extractSlugsByCategory(subpackages ?? [], CATEGORY_IDS.rooms, 'accommodations', 0.8, 'monthly');
-  const eventEntries = extractSlugsByCategory(subpackages ?? [], CATEGORY_IDS.events, 'meeting-events', 0.7, 'weekly');
-  const diningEntries = extractSlugsByCategory(subpackages ?? [], CATEGORY_IDS.restaurant, 'dining-bar', 0.7, 'monthly');
+  const roomEntries = extractSlugsByCategory(subpackages ?? [], CATEGORY_IDS.rooms, 'rooms', 0.8, 'monthly');
 
   // `services` is grouped by type: 1 = facility icons (no content, no page),
   // 2 = real services. A type-2 item with `linksrc` is a card pointing at its
@@ -118,7 +105,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Deduplicate by URL — static entries win
   const seen = new Map<string, MetadataRoute.Sitemap[number]>();
-  for (const entry of [...staticPages, ...roomEntries, ...offerEntries, ...eventEntries, ...blogEntries, ...diningEntries, ...serviceEntries, ...articleEntries]) {
+  for (const entry of [...staticPages, ...roomEntries, ...offerEntries, ...serviceEntries, ...articleEntries]) {
     if (!seen.has(entry.url)) seen.set(entry.url, entry);
   }
 
