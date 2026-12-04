@@ -50,6 +50,7 @@ export default function Page() {
   const [captchaKey, setCaptchaKey] = useState(0); // remounting resets the widget
   const [token, setToken] = useState<string | null>(null);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [fade, setFade] = useState(false);
   const {
     register,
     handleSubmit,
@@ -73,23 +74,29 @@ export default function Page() {
     setStatus({ ok: true, text: "Sending your inquiry…" });
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SITE_URL}/enquery_mail_contact.php`,
+        `${process.env.NEXT_PUBLIC_SITE_URL}/enquery_mail_form.php`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...data, "g-recaptcha-response": token }),
+          body: JSON.stringify({ ...data,
+             "g-recaptcha-response": token
+            }),
         },
       );
-      if (!res.ok) throw new Error();
+      const body = await res.json().catch(() => null);
+      if (!res.ok || body?.status !== "success") throw new Error();
       reset();
       setStatus({ ok: true, text: "Thank you. Your inquiry has been sent." });
+      setFade(false);
+      setTimeout(() => setFade(true), 4000); // start fading
+      setTimeout(() => setStatus(null), 5000); // then remove
     } catch {
       setStatus({
         ok: false,
         text: `Your inquiry was not sent. Please try again, email ${contact.email} or call ${contact.phone}.`,
       });
     }
-    setCaptchaKey((k) => k + 1); // a token works only once
+    // setCaptchaKey((k) => k + 1);
     setToken(null);
   };
 
@@ -181,13 +188,16 @@ export default function Page() {
           Leave this empty
           <input tabIndex={-1} autoComplete="off" {...register("website")} />
         </label>
-        <ReCAPTCHA
+        { <ReCAPTCHA
           key={captchaKey}
           sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ""}
           onChange={setToken}
-        />
+        />}
         {status && (
-          <p className={`font-semibold ${status.ok ? "" : "text-[#b91c1c]"}`} role="status">
+          <p
+            className={`font-semibold transition-opacity duration-1000 ${status.ok ? "" : "text-[#b91c1c]"} ${fade ? "opacity-0" : ""}`}
+            role="status"
+          >
             {status.text}
           </p>
         )}

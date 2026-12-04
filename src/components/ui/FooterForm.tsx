@@ -14,6 +14,11 @@ const schema = z.object({
     .trim()
     .min(1, "Please enter your email address.")
     .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please enter a valid email address."),
+  phone: z
+    .string()
+    .trim()
+    .min(1, "Please enter your phone number.")
+    .regex(/^[\d+-]{7,14}$/, "Please enter a valid phone number."),
   subject: z.string().trim().min(1, "Please enter a subject."),
   message: z.string().trim().min(1, "Please enter your message."),
   website: z.string().optional(), // honeypot
@@ -36,7 +41,6 @@ export default function FooterForm() {
 
   const onSubmit = async (data: FormData) => {
     if (data.website) {
-      // honeypot filled: pretend success
       setStatus({ ok: true, text: "Thank you. Your inquiry has been sent." });
       return;
     }
@@ -54,6 +58,7 @@ export default function FooterForm() {
           body: JSON.stringify({
             name: data.name,
             email: data.email,
+            phone: data.phone,
             subject: data.subject,
             message: data.message,
             "g-recaptcha-response": token,
@@ -63,13 +68,14 @@ export default function FooterForm() {
       if (!res.ok) throw new Error();
       reset();
       setStatus({ ok: true, text: "Thank you. Your inquiry has been sent." });
+      setTimeout(() => setStatus(null), 5000);
     } catch {
       setStatus({
         ok: false,
         text: `Your inquiry was not sent. Please try again, email ${contact.email} or call ${contact.phone}.`,
       });
     }
-    setCaptchaKey((k) => k + 1); // a token works only once
+    setCaptchaKey((k) => k + 1); // a token is single-use
     setToken(null);
   };
 
@@ -89,6 +95,15 @@ export default function FooterForm() {
         {err(errors.email?.message)}
       </label>
       <label>
+        <span className="sr-only">Phone number</span>
+        <input className={field} type="tel" autoComplete="tel" inputMode="tel" maxLength={14} placeholder="Phone number"
+          {...register("phone", {
+            onChange: (e) => (e.target.value = e.target.value.replace(/[^\d+-]/g, "")),
+          })}
+        />
+        {err(errors.phone?.message)}
+      </label>
+      <label>
         <span className="sr-only">Subject</span>
         <input className={field} maxLength={150} placeholder="Subject" {...register("subject")} />
         {err(errors.subject?.message)}
@@ -102,12 +117,12 @@ export default function FooterForm() {
         Leave this empty
         <input tabIndex={-1} autoComplete="off" {...register("website")} />
       </label>
-      <ReCAPTCHA
+      { <ReCAPTCHA
         key={captchaKey}
         sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ""}
         onChange={setToken}
         size={typeof window !== "undefined" && window.innerWidth < 400 ? "compact" : "normal"}
-      />
+      /> }
       {status && (
         <p className={`font-semibold ${status.ok ? "" : "text-[#b91c1c]"}`} role="status">
           {status.text}
