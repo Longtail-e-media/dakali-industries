@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice">
+  <g fill="#3f9fd0" stroke="#3f9fd0" stroke-width="2">
+    <!-- top left cluster -->
+    <g opacity=".4">
+      <path fill="none" d="M-10 70L40 45L90 62M90 62L150 30L215 48L205 0M215 48L275 85L335 62L395 58M215 48L195 115L135 135L85 100L90 62M195 115L250 150L290 120"/>
+      <circle cx="40" cy="45" r="6"/><circle cx="90" cy="62" r="13"/><circle cx="150" cy="30" r="12"/><circle cx="215" cy="48" r="13"/><circle cx="275" cy="85" r="7"/><circle cx="335" cy="62" r="11"/><circle cx="395" cy="58" r="13"/><circle cx="195" cy="115" r="7"/><circle cx="135" cy="135" r="12"/><circle cx="85" cy="100" r="12"/><circle cx="250" cy="150" r="12"/><circle cx="290" cy="120" r="5"/>
+    </g>
+    <!-- bottom left chain -->
+    <g opacity=".45">
+      <path fill="none" d="M-10 420L30 445L75 425L70 385M75 425L120 465L165 455L190 420M120 465L110 515L60 540L20 520M110 515L160 550L215 535L235 495M160 550L150 610"/>
+      <circle cx="30" cy="445" r="8"/><circle cx="75" cy="425" r="12"/><circle cx="70" cy="385" r="5"/><circle cx="120" cy="465" r="7"/><circle cx="165" cy="455" r="5"/><circle cx="190" cy="420" r="5"/><circle cx="110" cy="515" r="6"/><circle cx="60" cy="540" r="12"/><circle cx="20" cy="520" r="5"/><circle cx="160" cy="550" r="11"/><circle cx="215" cy="535" r="6"/><circle cx="235" cy="495" r="5"/>
+    </g>
+    <!-- small centre molecule -->
+    <g opacity=".5">
+      <path fill="none" d="M700 505L730 525L762 508M730 525V562"/>
+      <circle cx="700" cy="505" r="6"/><circle cx="730" cy="525" r="9"/><circle cx="762" cy="508" r="6"/><circle cx="730" cy="562" r="6"/>
+    </g>
+    <!-- bottom right branches -->
+    <g opacity=".4">
+      <path fill="none" d="M860 610L835 545L880 490L865 440M880 490L945 515L1005 470L990 410M1005 470L1085 465M945 515L975 575L955 610"/>
+      <circle cx="835" cy="545" r="12"/><circle cx="880" cy="490" r="7"/><circle cx="865" cy="440" r="13"/><circle cx="945" cy="515" r="11"/><circle cx="1005" cy="470" r="13"/><circle cx="990" cy="410" r="12"/><circle cx="1085" cy="465" r="13"/><circle cx="975" cy="575" r="12"/>
+    </g>
+    <!-- top middle and right, faint -->
+    <g opacity=".25">
+      <path fill="none" d="M690 -10L720 45L780 62L825 30M780 62L800 120M1300 40L1360 90L1430 70L1500 115L1610 90M1360 90L1345 160M1500 115L1520 190L1580 220"/>
+      <circle cx="720" cy="45" r="10"/><circle cx="780" cy="62" r="7"/><circle cx="825" cy="30" r="5"/><circle cx="800" cy="120" r="9"/><circle cx="1300" cy="40" r="8"/><circle cx="1360" cy="90" r="12"/><circle cx="1430" cy="70" r="6"/><circle cx="1500" cy="115" r="11"/><circle cx="1345" cy="160" r="7"/><circle cx="1520" cy="190" r="6"/><circle cx="1580" cy="220" r="10"/>
+    </g>
+  </g>
+</svg>

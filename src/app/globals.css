@@ -1,0 +1,782 @@
+@import "tailwindcss";
+
+/* ============================================================
+   LUXURY DESIGN SYSTEM — Dakali Industrial Marketing Pvt. Ltd.
+   5-star hotel aesthetic: deep tones, gold accents, big type
+   ============================================================ */
+
+:root {
+  /* ---- Brand Color Palette ---- */
+  /* Black: PANTONE P Process Black C */
+  /* Was #231f20 (old black theme). Now aliased to the navy brand color
+     (--color-blue) that the navbar and CTAs already migrated to, so every
+     "dark section" sitewide (Rooms, About, Restaurant, Service, etc.) picks
+     up the current brand color instead of resolving to nothing. */
+  --color-yellow: #f3df0e;
+  --color-blue: #0b7cc1;
+  --luxury-dark: #032f4c;
+  --luxury-dark-alt: #2a2526;
+  --luxury-cream: #f5f0e8;
+  --luxury-cream-alt: #ece5d8;
+  --luxury-ivory: #faf8f4;
+  /* Gold: PANTONE 15-9 C */
+  --luxury-gold: #e3c9a1;
+  --luxury-gold-light: #ede0c4;
+  --luxury-gold-dim: #d4b27e;
+  /* Accessible gold for TEXT on light backgrounds. The brand gold (#e3c9a1)
+     scores only ~1.6:1 on white and fails WCAG AA for text. Use this darker
+     bronze (~5:1 on white) wherever gold is used as readable copy on a light
+     surface — e.g. className="text-gold-text". On dark surfaces the brand
+     gold is fine. */
+  --luxury-gold-text: #8a6a2c;
+  /* Black (same as dark for text) */
+  --luxury-charcoal: #231f20;
+  /* Taupe: PANTONE 170-6 C */
+  --luxury-muted: #020202;
+  --luxury-border: rgba(227, 201, 161, 0.25);
+  /* Sage: PANTONE 178-8 C */
+  --brand-sage: #868a79;
+  /* Light Gray: PANTONE 169-3 C */
+  --brand-light-gray: #cccccb;
+
+  /* ---- Background ---- */
+  --background: #ffffff;
+  --foreground: #231f20;
+}
+
+/* ===== Static site theme (from Desktop/dakali/input.css) ===== */
+/* Ratio: neutrals dominate, blue is structure, red is action and active state, yellow only as small tags on dark. */
+@theme {
+  --color-blue: #0b7cc1;
+  --color-blue-deep: #075f96;
+  --color-red: #ec1e27;
+  --color-yellow: #f3df0e;
+  --color-ink: #0a3556;
+  --color-muted: #3d5a73;
+  --color-tech: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-edge: #94a3b8;
+  --font-head: var(--font-plex), "Segoe UI", sans-serif;
+  --font-body: var(--font-plex), "Segoe UI", sans-serif;
+  --font-code: var(--font-product-sans), "Segoe UI", sans-serif;
+  --default-transition-timing-function: ease;
+}
+
+/* desktop-first breakpoints; keep this order so the narrower one wins */
+@custom-variant nav (@media (max-width: 1080px));
+@custom-variant tab (@media (max-width: 900px));
+@custom-variant phone (@media (max-width: 600px));
+/* hover also applies on tap, which the industry cards rely on */
+@custom-variant hover (&:hover);
+
+@utility bg-grid { background: url(/molecules.svg) left center / cover no-repeat, radial-gradient(ellipse at 45% 50%, #f4fbff, #cdeafa);
+
+}
+@utility bg-world { background: url(/world-dots.svg) center / min(1500px, 140%) auto no-repeat, #f6f7f9; }
+/* outlined numerals, solid where text stroke is unsupported */
+@utility outline-text-* { color: --value(--color-*); @supports (-webkit-text-stroke: 1px) { color: transparent; -webkit-text-stroke: 1.5px --value(--color-*); } }
+
+/* plain element defaults, so the markup does not repeat them */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font: 1rem/1.65 var(--font-body); color: var(--color-ink); background: #fff; }
+  body:has(dialog[open]) { overflow: hidden; }
+  img, svg, iframe { display: inline; vertical-align: baseline; }
+  img, svg { max-width: 100%; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.9rem); font-weight: 800; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+  h3 { font-size: 1.25rem; }
+  p { max-width: 68ch; }
+  a { color: var(--color-blue-deep); text-decoration: underline; }
+  address { font-style: normal; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; }
+
+  table { width: 100%; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .75rem 1rem; border-bottom: 1px solid var(--color-line); }
+  thead th { background: var(--color-tech); font: 600 .85rem var(--font-head); color: var(--color-muted); }
+  tbody th { width: 190px; font-family: var(--font-head); }
+
+  fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; min-width: 0; }
+  legend { font: 700 1.05rem var(--font-head); padding-bottom: .6rem; margin-bottom: 1rem; border-bottom: 1px solid var(--color-line); width: 100%; }
+  label { display: grid; gap: .3rem; font-weight: 600; font-size: .92rem; align-content: start; }
+  input, select, textarea { font: 400 1rem var(--font-body); color: inherit; width: 100%; padding: .65rem .8rem; border: 1px solid var(--color-edge); border-radius: 4px; background: #fff; }
+  textarea { resize: vertical; }
+  span.error { color: #b91c1c; font-size: .85rem; font-weight: 500; }
+  [aria-invalid="true"] { border-color: #b91c1c; }
+  ::placeholder { color: #757575; }
+
+  @media (max-width: 600px) {
+    fieldset { grid-template-columns: minmax(0, 1fr); }
+    th, td { padding: .6rem; font-size: .85rem; }
+    tbody th { width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, dialog[open] { animation: none !important; transition: none !important; }
+  }
+}
+
+/* only the pieces repeated many times across pages */
+@layer components {
+  .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+  .mono { font-family: var(--font-code); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  /* buttons: solid red is the single high-intent action */
+  .btn { @apply inline-block cursor-pointer rounded-sm border border-red bg-red px-5 py-[.8rem] text-center font-head text-[.95rem]/[1.3] font-semibold text-white no-underline hover:border-[#c4121b] hover:bg-[#c4121b] disabled:cursor-wait disabled:opacity-60; }
+  .btn.line { @apply border-edge bg-white text-ink hover:border-red hover:bg-white hover:shadow-[inset_0_-3px_0_var(--color-red)]; }
+  .tag { @apply inline-block rounded-xs bg-[#075f96] px-[.55rem] py-[.2rem] text-[1rem] text-white; }
+  /* image containers: the label shows until a file exists at the path */
+  .slot {
+    @apply relative grid aspect-[400/260] place-items-center overflow-hidden border border-dashed border-edge bg-tech;
+    figcaption { @apply p-4 text-center font-head text-[.9rem]/[normal] font-semibold text-muted; }
+    small { @apply mt-[.4rem] block text-[.72rem] font-normal wrap-anywhere; }
+    img { @apply absolute inset-0 size-full object-cover; }
+  }
+}
+
+/* ===== end static site theme ===== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Brand palette exposed as Tailwind utilities: text-gold, bg-gold, border-gold,
+     ring-gold, from-gold… plus opacity modifiers (text-gold/40). Change the brand
+     colour ONCE in the --luxury-* variables above to re-skin the whole site. */
+  --color-gold: var(--luxury-gold);
+  --color-gold-light: var(--luxury-gold-light);
+  --color-gold-dim: var(--luxury-gold-dim);
+  --color-gold-text: var(--luxury-gold-text);
+  --color-luxury-dark: var(--luxury-dark);
+  --color-luxury-cream: var(--luxury-cream);
+  /* New base brand palette (theme replication target): exposed as text-yellow,
+     bg-yellow, text-blue, bg-blue, border-blue… with opacity modifiers
+     (bg-yellow/25, text-blue/70). Root values live in --color-yellow /
+     --color-blue above. */
+    --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: #fff;
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes textReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes floatBadge {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: floatBadge 3s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes goldPulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   ANIMATION UTILITY CLASSES
+   ============================================================ */
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Respect OS-level motion preference — prevents CLS and vestibular issues */
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-fade-in-up,
+  .animate-fade-in,
+  .animate-slide-in-left,
+  .animate-slide-in-right,
+  .animate-scale-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .scroll-indicator,
+  .luxury-spin-badge,
+  .animate-float {
+    animation: none;
+  }
+}
+
+/* Staggered delays — kept short so content reaches full opacity quickly.
+   Long delays (0.5s+) leave content invisible and wreck Lighthouse Speed Index. */
+.delay-100 {
+  animation-delay: 0.05s;
+}
+
+.delay-200 {
+  animation-delay: 0.1s;
+}
+
+.delay-300 {
+  animation-delay: 0.15s;
+}
+
+.delay-400 {
+  animation-delay: 0.2s;
+}
+
+.delay-500 {
+  animation-delay: 0.25s;
+}
+
+.delay-600 {
+  animation-delay: 0.3s;
+}
+
+.delay-700 {
+  animation-delay: 0.35s;
+}
+
+.delay-800 {
+  animation-delay: 0.4s;
+}
+
+/* ============================================================
+   LUXURY TYPOGRAPHY
+   ============================================================ */
+
+.luxury-hero-title {
+  font-family: var(--font-heading), 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+.luxury-section-title {
+  font-family: var(--font-heading), 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+
+.luxury-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.6;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+.luxury-label {
+  font-family: var(--font-heading), 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.luxury-big-numeral {
+  font-family: var(--font-heading), 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 5vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #ffff;
+}
+
+/* ============================================================
+   LUXURY COMPONENTS
+   ============================================================ */
+
+/* Gold horizontal ornament */
+.luxury-ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.luxury-ornament::before,
+.luxury-ornament::after {
+  content: '';
+  width: 60px;
+  height: 1px;
+  background: var(--luxury-gold);
+}
+
+.luxury-ornament-left {
+  justify-content: flex-start;
+}
+
+.luxury-ornament-left::after {
+  display: none;
+}
+
+/* Gold divider line */
+.luxury-divider {
+  width: 80px;
+  height: 1px;
+  background: var(--luxury-gold);
+}
+
+/* Gold accent top border (reveals on hover) */
+.luxury-card-hover {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-card-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--luxury-gold);
+  transform: scaleX(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left;
+}
+
+.luxury-card-hover:hover {
+  transform: translateY(-6px);
+}
+
+.luxury-card-hover:hover::before {
+  transform: scaleX(1);
+}
+
+/* Gold CTA button */
+.luxury-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  border: 1px solid var(--luxury-gold);
+  color: var(--luxury-gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.luxury-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--luxury-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.luxury-btn:hover {
+  color: var(--luxury-dark);
+}
+
+.luxury-btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.luxury-btn-light {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: white;
+}
+
+.luxury-btn-light::before {
+  background: white;
+}
+
+.luxury-btn-light:hover {
+  color: var(--luxury-dark);
+}
+
+.luxury-btn-book {
+  border-color: rgba(255, 255, 255, 0.6);
+  padding: 0.8rem 1rem;
+  color: white;
+}
+
+.luxury-btn-book::before {
+  background: white;
+}
+
+.luxury-btn-book:hover {
+  color: var(--luxury-dark);
+}
+
+.luxury-btn-solid {
+  background: var(--luxury-gold);
+  color: var(--luxury-dark);
+  border-color: var(--luxury-gold);
+}
+
+.luxury-btn-solid::before {
+  background: var(--luxury-gold-light);
+}
+
+/* Image hover zoom */
+.luxury-img-zoom {
+  overflow: hidden;
+}
+
+.luxury-img-zoom img,
+.luxury-img-zoom>div {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-img-zoom:hover img,
+.luxury-img-zoom:hover>div {
+  transform: scale(1.06);
+}
+
+/* Gold quote marks */
+.luxury-quote::before {
+  content: '\201C';
+  font-size: 8rem;
+  line-height: 0;
+  color: var(--luxury-gold);
+  opacity: 0.25;
+  font-family: Georgia, serif;
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  animation: scrollDown 2s ease infinite;
+}
+
+/* Section backgrounds */
+.bg-luxury-dark {
+  background-color: var(--luxury-dark);
+}
+
+.bg-luxury-dark-alt {
+  background-color: var(--luxury-dark-alt);
+}
+
+.bg-luxury-cream {
+  background-color: var(--luxury-cream);
+}
+
+.bg-luxury-cream-alt {
+  background-color: var(--luxury-cream-alt);
+}
+
+.bg-luxury-ivory {
+  background-color: var(--luxury-ivory);
+}
+
+.text-luxury-gold {
+  color: var(--luxury-gold);
+}
+
+.text-luxury-charcoal {
+  color: var(--luxury-charcoal);
+}
+
+.text-luxury-muted {
+  color: var(--luxury-muted);
+}
+
+.border-luxury-gold {
+  border-color: var(--luxury-gold);
+}
+
+/* CMS rich text (.cms-content) can carry inline colors baked in by the
+   WYSIWYG editor. On a dark background (PackageIntro's `dark` variant, used
+   by the under-construction article pages) those would stay unreadably
+   dark, so force every descendant to cream regardless of inline styles. */
+.cms-content-invert,
+.cms-content-invert * {
+  color: var(--luxury-cream) !important;
+}
+
+.border-luxury-border {
+  border-color: var(--luxury-border);
+}
+
+/* Embla carousel dots */
+.embla-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--luxury-gold);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.embla-dot.is-selected {
+  background: var(--luxury-gold);
+  transform: scale(1.3);
+}
+
+/* Parallax section */
+.luxury-parallax {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 768px) {
+  .luxury-parallax {
+    background-attachment: scroll;
+  }
+}
+
+/* Spinning badge */
+.luxury-spin-badge {
+  animation: spinSlow 15s linear infinite;
+}
+
+
+/* Package page */
+/* Zoom effect on active slide */
+.swiper-slide-active .swiper-image-zoom {
+  animation: slow-zoom-swiper 20s linear infinite alternate;
+}
+
+@keyframes slow-zoom-swiper {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
+}
+
+
+.bg-rose-50 { background-color: #fff1f2; }
+.bg-rose-600 { background-color: #e11d48; }
+.text-rose-700 { color: #be123c; }
+
+.bg-violet-50 { background-color: #f5f3ff; }
+.bg-violet-600 { background-color: #7c3aed; }
+.text-violet-700 { color: #6d28d9; }
+
+.bg-sky-50 { background-color: #f0f9ff; }
+.bg-sky-700 { background-color: #0369a1; }
+.text-sky-800 { color: #075985; }
+
+.bg-amber-50 { background-color: #fffbeb; }
+.bg-amber-700 { background-color: #b45309; }
+.text-amber-800 { color: #92400e; }
+
+.bg-emerald-50 { background-color: #ecfdf5; }
+.bg-emerald-700 { background-color: #047857; }
+.text-emerald-800 { color: #065f46; }
+
+/* Icon sizes, in case `size-*` isn't in your Tailwind version */
+.size-16 { width: 4rem; height: 4rem; }
+.size-9 { width: 2.25rem; height: 2.25rem; }
+.dk-section { padding: clamp(3rem, 6vw, 5rem) 0; }
+.dk-pad { padding: clamp(1.5rem, 3.5vw, 2.75rem); }
+.dk-text { font-size: 1.2rem; line-height: 1.6; }
+.dk-intro { font-size: 1.15rem; }
+.dk-small { font-size: .85rem; }
+.dk-label { font-size: .8rem; letter-spacing: .08em; }
+.dk-tag { padding-top: .35rem; padding-bottom: .35rem; font-size: .85rem; }
+
+/* two equal columns, replaces grid-cols-[minmax(0,1fr)_minmax(0,1fr)] */
+.dk-card { scroll-margin-top: 8rem; }
+.dk-card > div { flex: 1 1 0; min-width: 0; }
+.dk-steps > li { flex: 1 1 0; min-width: 0; }
+
+/* replaces tab: variant (900px is a guess, match your breakpoint) */
+@media (max-width: 900px) {
+  .dk-card, .dk-steps { flex-direction: column; }
+}
+ .journey-timeline { border-left: 1px solid #d1d5db; margin: 0; padding: 0; list-style: none; }
+  .journey-timeline li { position: relative; padding: 0 0 2rem 1.75rem; }
+  .journey-timeline li:last-child { padding-bottom: 0; }
+  .journey-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: .4rem;
+    width: 11px;
+    height: 11px;
+    background: #2563eb;
+  }
+  .journey-timeline .tl-label { font-family: ui-monospace, monospace; font-size: .85rem; color: #1e40af; }
+  .journey-timeline h3 { margin: .25rem 0 .25rem; }
+  .journey-timeline p { margin: 0; }
+
+
+  /* Thick coloured left border (Tailwind has no border-l-6) */
+  .card-red  { border-left: 6px solid #dc2626; }
+  .card-blue { border-left: 6px solid #2563eb; }
+
+    .director-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  @media (min-width: 1024px) {
+    .director-grid { grid-template-columns: 300px minmax(0, 1fr); gap: 4rem; }
+  }
+  .director-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .director-facts dt { border-top: 1px solid #e5e7eb; padding-top: .75rem; font-weight: 700; }
+  .director-facts dd { margin: 0; padding-bottom: .75rem; color: #6b7280; }
