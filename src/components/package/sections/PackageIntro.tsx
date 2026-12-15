@@ -1,5 +1,5 @@
-
-
+import Link from "next/link";
+import { theme, type PackageItem } from "../theme";
 
 export default function PackageIntro({
   label,
@@ -9,7 +9,9 @@ export default function PackageIntro({
   description,
   className,
   dark = false,
+  packages = [],
 }: {
+  packages?: PackageItem[];
   label?: string;
   title?: string;
   id?: number | string;
@@ -29,127 +31,43 @@ export default function PackageIntro({
       <p className="mt-5 max-w-[54ch] text-[1.15rem] text-muted">{title}</p>
     )}
 
-{ id == "9" && (
+{packages.length > 0 && (
     <nav className="mt-8" aria-label="Product types">
-  <ul className="flex flex-wrap gap-3">
-    <li>
-      <a
-        className="flex items-center gap-2 rounded-full border border-line bg-white py-2 pr-4 pl-2 font-head text-[.95rem] font-semibold text-ink no-underline hover:border-ink"
-        href="#dyes"
-      >
-        <span className="grid size-8 place-items-center rounded-full bg-rose-600 text-white">
-          <svg
-            className="size-[18px]"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+      <ul className="flex flex-wrap gap-3">
+        <li>
+          <Link
+            className="flex items-center gap-2 rounded-full border border-line bg-white py-2 pr-4 pl-2 font-head text-[.95rem] font-semibold text-ink no-underline hover:border-ink"
+            href="/products/details"
           >
-            <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" />
-            <path d="M9 14a3 3 0 0 0 3 3" />
-          </svg>
-        </span>
-        Dyes
-      </a>
-    </li>
-    <li>
-      <a
-        className="flex items-center gap-2 rounded-full border border-line bg-white py-2 pr-4 pl-2 font-head text-[.95rem] font-semibold text-ink no-underline hover:border-ink"
-        href="#pigments"
-      >
-        <span className="grid size-8 place-items-center rounded-full bg-violet-600 text-white">
-          <svg
-            className="size-[18px]"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx={7} cy={8} r={3} />
-            <circle cx="16.5" cy={7} r={2} />
-            <circle cx="14.5" cy="15.5" r={4} />
-            <circle cx={6} cy={17} r="1.5" />
-          </svg>
-        </span>
-        Pigments
-      </a>
-    </li>
-    <li>
-      <a
-        className="flex items-center gap-2 rounded-full border border-line bg-white py-2 pr-4 pl-2 font-head text-[.95rem] font-semibold text-ink no-underline hover:border-ink"
-        href="#chemicals"
-      >
-        <span className="grid size-8 place-items-center rounded-full bg-sky-700 text-white">
-          <svg
-            className="size-[18px]"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9" />
-          </svg>
-        </span>
-        Chemicals
-      </a>
-    </li>
-    <li>
-      <a
-        className="flex items-center gap-2 rounded-full border border-line bg-white py-2 pr-4 pl-2 font-head text-[.95rem] font-semibold text-ink no-underline hover:border-ink"
-        href="#auxiliaries"
-      >
-        <span className="grid size-8 place-items-center rounded-full bg-amber-700 text-white">
-          <svg
-            className="size-[18px]"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8L10 4ZM18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15Z" />
-          </svg>
-        </span>
-        Auxiliaries
-      </a>
-    </li>
-    <li>
-      <a
-        className="flex items-center gap-2 rounded-full border border-line bg-white py-2 pr-4 pl-2 font-head text-[.95rem] font-semibold text-ink no-underline hover:border-ink"
-        href="#enzymes"
-      >
-        <span className="grid size-8 place-items-center rounded-full bg-emerald-700 text-white">
-          <svg
-            className="size-[18px]"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 14M5 20c2-5 5-8 10-11" />
-          </svg>
-        </span>
-        Enzymes
-      </a>
-    </li>
-  </ul>
-</nav>
-
-
+            <span className="grid size-8 place-items-center rounded-full bg-blue-deep text-white">
+              <svg className="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="6.5" height="6.5" rx="1" />
+                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1" />
+                <rect x="4" y="13.5" width="6.5" height="6.5" rx="1" />
+                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" />
+              </svg>
+            </span>
+            View All
+          </Link>
+        </li>
+        {packages.map((p) => {
+          const t = theme(p.slug);
+          return (
+            <li key={p.id}>
+              <a
+                className="flex items-center gap-2 rounded-full border border-line bg-white py-2 pr-4 pl-2 font-head text-[.95rem] font-semibold text-ink no-underline hover:border-ink"
+                href={`#${p.slug}`}
+              >
+                <span className={`grid size-8 place-items-center rounded-full text-white ${t.solid}`}>
+                  {p.image && <img src={p.image} alt="" className="size-[18px] object-contain brightness-0 invert" />}
+                </span>
+                {p.title}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
 )}
 
 
@@ -159,6 +77,44 @@ export default function PackageIntro({
 
 
 </section>
+      {packages.length > 0 && (
+        <section className="border-b border-line py-[clamp(3rem,6vw,5rem)]">
+          <div className="wrap grid gap-8">
+            {packages.map((p) => {
+              const t = theme(p.slug);
+              return (
+                <article
+                  key={p.id}
+                  id={p.slug}
+                  aria-labelledby={`${p.slug}-title`}
+                  className="grid scroll-mt-32 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] overflow-hidden rounded-xl border border-line bg-white shadow-sm tab:grid-cols-[minmax(0,1fr)]"
+                >
+                  <div className={`${t.soft} p-[clamp(1.5rem,3.5vw,2.75rem)]`}>
+                    <div className="flex items-center gap-4">
+                      <span className={`grid size-16 place-items-center rounded-2xl text-white ${t.solid}`}>
+                        {p.image && <img src={p.image} alt="" className="size-9 object-contain brightness-0 invert" />}
+                      </span>
+                      <h2 className={t.text} id={`${p.slug}-title`}>{p.title}</h2>
+                    </div>
+                    {p.description && <p className="mt-4 text-[1.2rem]/[1.6]">{p.description}</p>}
+                  </div>
+                  <div className="grid content-center gap-4 p-[clamp(1.5rem,3.5vw,2.75rem)]">
+                    <h3 className="text-[.8rem] tracking-[.08em] text-muted uppercase">{p.sub_title?.trim() || "Business use"}</h3>
+                    {p.brief && <p className="text-[1.2rem]/[1.6]">{p.brief}</p>}
+                    {!!p.tag?.length && (
+                      <ul className="flex flex-wrap gap-2">
+                        {p.tag.map((x) => (
+                          <li key={x} className={`rounded-full px-4 py-[.35rem] font-head text-[.85rem] font-semibold ${t.soft} ${t.text}`}>{x}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
            {description && (
           <div
             dangerouslySetInnerHTML={{ __html: description }}

@@ -27,7 +27,7 @@ export default function HeroSection() {
             Connecting global chemical manufacturers with Nepal&apos;s industries through quality raw materials, reliable supply and trusted partnerships.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="products-that-power-production" className="btn">
+            <Link href="/products" className="btn">
               Explore Products
             </Link>
             <Link href="/inquiry" className="btn bg-transparent border-black text-black hover:bg-blue hover:border-blue duration-300 hover:text-white">
