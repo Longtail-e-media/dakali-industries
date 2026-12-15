@@ -36,7 +36,7 @@ export default async function FacilitiesSection() {
                 <h3 className="relative grid min-h-[35px] place-items-center bg-blue-deep p-3 text-center text-[1.05rem] group-hover:text-transparent group-focus-within:text-transparent">
                   {item.title}
                 </h3>
-                <div className="invisible absolute inset-0 flex flex-col items-center justify-center gap-[.9rem] bg-[#d5141df0] p-6 text-center opacity-0 transition-[opacity,visibility] duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="invisible absolute inset-0 flex flex-col items-center justify-center gap-[.9rem] bg-blue-deep p-6 text-center opacity-0 transition-[opacity,visibility] duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <p className="max-w-[32ch] font-head text-[1.5rem]/[normal] font-bold" aria-hidden="true">{item.title}</p>
                   {desc && <p className="line-clamp-4 max-w-[32ch]">{desc}</p>}
                   {item.linksrc && (
