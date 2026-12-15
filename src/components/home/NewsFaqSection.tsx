@@ -18,7 +18,7 @@ export default async function NewsFaqSection() {
         </div>
         {faqs.length > 0 && (
           <div>
-            <h2 className="mb-5 border-t-[3px] border-blue pt-5 text-[clamp(1.8rem,4vw,2.4rem)] text-ink">FAQ</h2>
+            <h2 className="mb-5 border-t-[3px] border-blue pt-5 text-[clamp(1.8rem,4vw,2.4rem)] text-ink">Frequently Asked Questions (FAQs)</h2>
             <FaqAccordion items={faqs} />
           </div>
         )}
