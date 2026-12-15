@@ -11,9 +11,9 @@ export default async function NewsFaqSection() {
         <div className="grid gap-8 sticky top-50">
 
           <div className="rounded-[18px] border border-line border-l-4 border-l-blue bg-tech p-6">
-            <h3 className="text-xl text-ink">Need support?</h3>
-            <p className="mt-2 text-muted">Tell us what you need and our team will get back to you.</p>
-            <a className="btn line mt-5 inline-block" href="#footer-form">Contact us</a>
+            <h3 className="text-xl text-ink">Need More Information or Technical Assistance?</h3>
+            <p className="mt-2 text-muted">Have a specific product requirement or need help finding the right solution? Get in touch with our team for product information, technical guidance, and business inquiries.</p>
+            <a className="btn line mt-5 inline-block" href="#footer-form">Discuss Your Requirements</a>
           </div>
         </div>
         {faqs.length > 0 && (
