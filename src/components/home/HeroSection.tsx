@@ -20,7 +20,7 @@ export default function HeroSection() {
     <section className="border-b border-line bg-grid">
       <div className="wrap grid grid-cols-[7fr_5fr] py-20 tab:grid-cols-[minmax(0,1fr)]">
         <div className="self-center px-[clamp(1.25rem,4vw,3rem)] py-[clamp(2.5rem,6vw,5.5rem)]">
-          <h1>
+          <h1 className="text-(--color-ink)">
             Your Partner in Industrial Excellence
           </h1>
           <p className="mt-5 max-w-[54ch] text-[1.15rem] text-muted">
@@ -40,7 +40,7 @@ export default function HeroSection() {
           <ul className="grid flex-1 grid-cols-2 gap-px bg-line">
             <li className="col-span-full bg-white">
               <Link href="/products" className={cell}>
-                <strong className="font-head text-[3.5rem]/[1.1] font-bold text-red">200+</strong>
+                <strong className="font-head text-[3.5rem]/[1.1] font-bold">200+</strong>
                 <span className="text-muted">Dyes</span>
               </Link>
             </li>

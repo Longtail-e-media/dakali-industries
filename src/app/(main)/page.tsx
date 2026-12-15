@@ -28,6 +28,7 @@ const HomeGallery = dynamic(() => import("@/components/home/HomeGallery"));
 const NearbyLandmarks = dynamic(() => import("@/components/home/NearbyLandmarks"));
 const Testimonials = dynamic(() => import("@/components/home/Testimonials"));
 const LatestNews = dynamic(() => import("@/components/home/LatestNews"));
+const NewsFaqSection = dynamic(() => import("@/components/home/NewsFaqSection"));
 const PartnerSlider = dynamic(() => import("@/components/ui/PartnerSlider"));
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -53,11 +54,12 @@ export default async function Home() {
       {/* <HomeGallery /> */}
       {/* <HallParallax /> */}
       {/* <ServicesSection /> */}
-      <FacilitiesSection />
       <Partner />
+      <FacilitiesSection />
       {/* <OfferSection /> */}
       {/* <Testimonials testimonials={testimonials} /> */}
       {/* <LatestNews /> */}
+      <NewsFaqSection />
       <PartnerSlider items={socialLinks?.items} />
     </main>
   );

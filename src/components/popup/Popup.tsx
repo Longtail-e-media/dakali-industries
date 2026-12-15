@@ -5,13 +5,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import Image from "next/image";
 import Link from "next/link";
 
 export default function Popup({ popupData }: { popupData?: any[] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const swiperRef = useRef<SwiperType | null>(null);
+    const swiperRef = useRef<SwiperType | null>(null);
 
   // Flatten all popup items into a single array of slides
   const allSlides = useMemo(() => {
@@ -42,48 +41,25 @@ export default function Popup({ popupData }: { popupData?: any[] }) {
 
   if (allSlides.length === 0) return null;
 
-  const currentSlide = allSlides[activeIndex];
-  const orientation = currentSlide?.orientation || "squar";
   const hasMultipleSlides = allSlides.length > 1;
 
-  let sizeClasses = "";
-  if (orientation === "vertical") {
-    sizeClasses = "w-[85vw] sm:w-[400px] lg:w-[480px] aspect-[3/4]";
-  } else if (orientation === "horizontal") {
-    sizeClasses = "w-[90vw] sm:w-[600px] lg:w-[800px] aspect-[16/9]";
-  } else {
-    sizeClasses = "w-[85vw] sm:w-[500px] aspect-square";
-  }
-
-  const btnBase =
-    "absolute top-1/2 z-10 -translate-y-1/2 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/60 hover:bg-white text-black backdrop-blur-sm transition-all shadow-md text-lg font-bold select-none";
+  const navBtn = "flex size-8 cursor-pointer items-center justify-center rounded-full bg-blue text-white transition-colors hover:bg-blue-deep disabled:cursor-default disabled:opacity-30";
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[999] flex items-center justify-center bg-black/75 backdrop-blur-sm"
-          onClick={closePopup}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.5 }}
-          role="presentation"
+          key="popup-container"
+          className="fixed bottom-4 left-4 z-[999] w-[calc(100vw-2rem)] max-w-[340px] overflow-hidden rounded-xl border border-line bg-white shadow-2xl"
+          initial={{ x: -40, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: -40, opacity: 0 }}
+          transition={{ duration: 0.6 }}
+          role="dialog"
+          aria-label="Promotional offer"
         >
-          <motion.div
-            key="popup-container"
-            className={`relative mx-auto overflow-hidden rounded-xl bg-white p-0 shadow-2xl transition-all duration-500 ease-in-out ${sizeClasses}`}
-            onClick={(e) => e.stopPropagation()}
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.8, opacity: 0 }}
-            transition={{ duration: 1 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Promotional offer"
-          >
             <button
-              className="absolute right-3 top-3 z-50 flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/50 hover:bg-black/80 transition-colors p-1 text-xl text-white backdrop-blur-md"
+              className="absolute right-2 top-2 z-50 flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/50 hover:bg-black/80 transition-colors p-1 text-lg text-white backdrop-blur-md"
               onClick={closePopup}
               aria-label="Close popup"
             >
@@ -93,8 +69,8 @@ export default function Popup({ popupData }: { popupData?: any[] }) {
             <Swiper
               onSwiper={(swiper) => { swiperRef.current = swiper; }}
               onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-              loop={hasMultipleSlides}
-              className="h-full w-full"
+                            autoHeight
+              className="w-full"
             >
               {allSlides.map((content: any, index: number) => {
                 const isImage = content.popupType === "image";
@@ -104,23 +80,33 @@ export default function Popup({ popupData }: { popupData?: any[] }) {
                     ? content.imglink[0].url
                     : "";
 
+                // Text has priority; image is the fallback when content has no visible text
+                const hasText = !!content.content?.replace(/<[^>]*>|&nbsp;/g, "").trim();
+
                 return (
                   <SwiperSlide key={index} className="h-full w-full bg-white">
-                    {isImage ? (
+                    {hasText ? (
+                      <div className="flex max-h-[60vh] flex-col overflow-y-auto bg-tech">
+                        <div className="h-2 shrink-0 bg-[linear-gradient(90deg,var(--color-blue-deep),var(--color-blue))]" />
+                        <div className="flex flex-col p-5">
+                          <span className="mono mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-blue/10 px-3 py-1 text-xs font-semibold uppercase text-blue">
+                            <span className="size-2 rounded-full bg-blue" />
+                            What&apos;s New
+                          </span>
+                          {content.title && <h2 className="text-xl text-ink">{content.title}</h2>}
+                          <div className="my-3 h-[3px] w-14 rounded bg-blue" />
+                          <div className="max-w-none text-sm text-muted [&_a]:text-blue [&_a]:underline [&_p+p]:mt-3 [&_ul]:list-disc [&_ul]:pl-5" dangerouslySetInnerHTML={{ __html: content.content }} />
+                        </div>
+                      </div>
+                    ) : isImage ? (
                       imgSrc && (
-                        <Link href={linkHref} className="flex size-full flex-col items-center relative">
-                          <Image
-                            src={imgSrc}
-                            alt={content.title || "Promotional offer"}
-                            fill
-                            priority
-                            sizes="(max-width: 640px) 85vw, (max-width: 1024px) 500px, 800px"
-                            className="object-cover shadow"
-                          />
+                        <Link href={linkHref} className="block">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={imgSrc} alt={content.title || "Promotional offer"} className="block h-auto max-h-[320px] w-full object-cover" />
                         </Link>
                       )
                     ) : (
-                      <div className="flex size-full flex-col items-center bg-black">
+                      <div className="aspect-video w-full bg-black">
                         <iframe
                           src={content.src.includes("?") ? `${content.src}&autoplay=1&mute=1` : `${content.src}?autoplay=1&mute=1`}
                           title={content.title || "Video Popup"}
@@ -137,24 +123,12 @@ export default function Popup({ popupData }: { popupData?: any[] }) {
             </Swiper>
 
             {hasMultipleSlides && (
-              <>
-                <button
-                  className={`${btnBase} left-2`}
-                  onClick={() => swiperRef.current?.slidePrev()}
-                  aria-label="Previous slide"
-                >
-                  &#8592;
-                </button>
-                <button
-                  className={`${btnBase} right-2`}
-                  onClick={() => swiperRef.current?.slideNext()}
-                  aria-label="Next slide"
-                >
-                  &#8594;
-                </button>
-              </>
+              <div className="flex items-center justify-between border-t border-line bg-white px-3 py-2">
+                <button className={navBtn} disabled={activeIndex === 0} onClick={() => swiperRef.current?.slidePrev()} aria-label="Previous">&#8592;</button>
+                <span className="mono text-xs text-muted">{activeIndex + 1} / {allSlides.length}</span>
+                <button className={navBtn} disabled={activeIndex === allSlides.length - 1} onClick={() => swiperRef.current?.slideNext()} aria-label="Next">&#8594;</button>
+              </div>
             )}
-          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

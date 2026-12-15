@@ -17,7 +17,7 @@ export default async function AboutUsSection() {
   return (
     <section className="border-b border-line py-[clamp(3rem,6vw,5rem)]" aria-labelledby="about-title">
       <div className="wrap grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center gap-[clamp(2rem,7vw,7rem)] tab:grid-cols-[minmax(0,1fr)]">
-        <div className="relative ml-[58px] bg-yellow px-[clamp(1.5rem,6vw,6rem)] py-[clamp(3rem,7vw,6rem)] before:absolute before:-left-[58px] before:top-[46px] before:h-[58px] before:w-[116px] before:bg-[linear-gradient(90deg,var(--color-yellow)_50%,#fff_0)] before:content-[''] phone:ml-[29px] phone:before:-left-[29px] phone:before:h-[29px] phone:before:w-[58px]">
+        <div className="relative ml-[58px] bg-[#ebebeb] px-[clamp(1.5rem,6vw,6rem)] py-[clamp(3rem,7vw,6rem)] before:absolute before:-left-[58px] before:top-[46px] before:h-[58px] before:w-[116px] before:bg-[linear-gradient(90deg,var(--color-yellow)_50%,#fff_0)] before:content-[''] phone:ml-[29px] phone:before:-left-[29px] phone:before:h-[29px] phone:before:w-[58px]">
           <dl>
             {stats.map(({ n, label }, i) => (
               <div key={label} className={`flex flex-col-reverse ${i ? "mt-8" : ""}`}>

@@ -3,8 +3,8 @@ import { useState } from "react";
 
 const HUBS = [
   { tag: "Kathmandu-12", name: "Main office", place: "102, Nakyo Gali, Teku", q: "102 Nakyo Gali, Teku, Kathmandu" },
-  { tag: "Chitwan", name: "Central warehouse", place: "Ward No. 16, Bharatpur", q: "Bharatpur Ward 16, Chitwan, Nepal" },
-  { tag: "Lalitpur", name: "Valley warehouse", place: "Ward No. 25, Bhaisepati", q: "Bhaisepati, Lalitpur, Nepal" },
+  { tag: "Chitwan", name: "Central warehouse", place: "Ward No. 16, Bharatpur", q: "27.672314,84.367491", link: "https://maps.app.goo.gl/c6KGvVFsy2TZq5JR8" },
+  { tag: "Lalitpur", name: "Valley warehouse", place: "Ward No. 25, Bhaisepati", q: "27.651089,85.305127", link: "https://maps.app.goo.gl/e2x54EjFxo1aUkXv7" },
 ];
 
 export default function MapSection({ address, mapUrl, linkUrl }: { address?: string; mapUrl?: string; linkUrl?: string }) {
@@ -12,8 +12,8 @@ export default function MapSection({ address, mapUrl, linkUrl }: { address?: str
   const hub = HUBS[active];
   const url = `https://www.google.com/maps?q=${encodeURIComponent(hub.q)}`;
   const main = active === 0;
-  const embed = main && mapUrl ? mapUrl : `${url}&output=embed`;
-  const href = main && (linkUrl || mapUrl) ? linkUrl || mapUrl : url;
+  const embed = `${url}&output=embed`;
+  const href = main ? linkUrl || mapUrl || url : hub.link ?? url;
 
   return (
     <div className="mx-auto max-w-7xl px-5">

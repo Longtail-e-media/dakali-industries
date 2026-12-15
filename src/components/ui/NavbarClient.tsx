@@ -17,7 +17,7 @@ interface NavbarClientProps {
 const linkClass =
   "block border-b-2 border-transparent py-2 font-head text-[.92rem]/[normal] font-semibold text-ink no-underline hover:border-red aria-[current]:border-blue aria-[current]:text-blue-deep";
 
-export default function NavbarClient({ menu = [], phone, email, children }: NavbarClientProps) {
+export default function NavbarClient({ menu = [], phone, email,logoUrl, children }: NavbarClientProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -36,11 +36,8 @@ export default function NavbarClient({ menu = [], phone, email, children }: Navb
       </div>
       <div className="wrap relative flex min-h-[72px] items-center gap-6 phone:flex-wrap phone:gap-[.6rem] phone:py-2">
         <Link href="/" className="mr-auto flex items-center gap-[.65rem] font-head text-[1.3rem]/[1.1] font-bold text-ink no-underline">
-          <Image src="/dakali.png" alt="" width={54} height={44} priority className="h-auto w-[54px] flex-none" />
-          <span>
-            Dakali
-            <small className="block font-body text-[.72rem]/[1.4] font-medium text-muted">Industrial Marketing Pvt. Ltd.</small>
-          </span>
+          <Image src={logoUrl || "/dakali.png"} alt="" width={220} height={100} priority className="h-auto w-[220px] flex-none" />
+
         </Link>
         <button
           type="button"

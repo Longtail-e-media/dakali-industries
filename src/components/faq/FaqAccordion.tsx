@@ -28,66 +28,28 @@ const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
   }
 
   return (
-    <div className="space-y-3 lg:col-span-8">
+    <ul className="border-t border-line lg:col-span-8">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         return (
-          <div
-            key={index}
-            className={`bg-white rounded-xl border transition-all duration-300 overflow-hidden ${
-              isOpen
-                ? "border-gold/40 shadow-md shadow-gold/5"
-                : "border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200"
-            }`}
-          >
+          <li key={index} className="border-b border-line">
             <button
               onClick={() => toggle(index)}
-              className="w-full flex items-center justify-between hover:cursor-pointer px-6 py-5 text-left focus:outline-none group"
+              className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left font-head font-semibold text-ink hover:text-blue"
               aria-expanded={isOpen}
             >
-              <div className="flex items-center gap-4 pr-4">
-                <span
-                  className={`flex items-center justify-center w-8 h-8 rounded-lg text-xs font-semibold shrink-0 transition-colors duration-300 ${
-                    isOpen
-                      ? "bg-gold text-luxury-dark"
-                      : "bg-gray-100 text-gray-400 group-hover:bg-gray-200"
-                  }`}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span
-                  className={`text-sm font-medium transition-colors duration-300 ${
-                    isOpen ? "text-gray-900" : "text-gray-700 group-hover:text-gray-900"
-                  }`}
-                >
-                  {item.question}
-                </span>
-              </div>
-              <ChevronDown
-                className={`w-5 h-5 shrink-0 transition-all duration-300 ${
-                  isOpen ? "rotate-180 text-gold" : "text-gray-300 group-hover:text-gray-400"
-                }`}
-              />
+              {item.question}
+              <ChevronDown className={`h-5 w-5 shrink-0 text-blue transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
             </button>
-
-            <div
-              className={`grid transition-all duration-300 ease-in-out ${
-                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
+            <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
               <div className="overflow-hidden">
-                <div className="px-6 pb-6 pl-[4.5rem]">
-                  <div className="h-px bg-gray-100 mb-4" />
-                  <p className="text-sm text-gray-500 leading-relaxed">
-                    {item.answer?.trim()}
-                  </p>
-                </div>
+                <p className="pb-5 text-muted">{item.answer?.trim()}</p>
               </div>
             </div>
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 };
 

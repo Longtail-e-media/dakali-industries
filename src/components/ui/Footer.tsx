@@ -96,7 +96,7 @@ export default async function Footer() {
             </p>
           </div>
 
-          <div className="relative bg-white p-[clamp(1.5rem,4vw,3.5rem)] text-ink after:absolute after:-right-7 after:bottom-7 after:h-14 after:w-28 after:bg-[linear-gradient(90deg,var(--color-blue-deep)_50%,#fff_0)] after:content-[''] phone:after:hidden">
+          <div id="footer-form" className="relative scroll-mt-24 bg-white p-[clamp(1.5rem,4vw,3.5rem)] text-ink after:absolute after:-right-7 after:bottom-7 after:h-14 after:w-28 after:bg-[linear-gradient(90deg,var(--color-blue-deep)_50%,#fff_0)] after:content-[''] phone:after:hidden">
             <h2 className="text-[clamp(1.9rem,3vw,2.5rem)]">Get in Touch</h2>
             <p className="mt-3 text-muted">Tell us what you need and how to reach you.</p>
             <FooterForm />

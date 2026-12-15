@@ -122,8 +122,12 @@
   .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
   .mono { font-family: var(--font-code); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   /* buttons: solid red is the single high-intent action */
-  .btn { @apply inline-block cursor-pointer rounded-sm border border-red bg-red px-5 py-[.8rem] text-center font-head text-[.95rem]/[1.3] font-semibold text-white no-underline hover:border-[#c4121b] hover:bg-[#c4121b] disabled:cursor-wait disabled:opacity-60; }
-  .btn.line { @apply border-edge bg-white text-ink hover:border-red hover:bg-white hover:shadow-[inset_0_-3px_0_var(--color-red)]; }
+ .btn {
+    @apply inline-block cursor-pointer rounded-sm border border-(--color-blue-deep) transition-all bg-(--color-blue-deep) px-5 py-[.8rem] text-center font-head text-[.95rem]/[1.3] font-semibold text-white no-underline hover:border-(--color-blue) hover:bg-(--color-blue) disabled:cursor-wait disabled:opacity-60;
+  }
+
+  .btn.line { @apply border-edge bg-white text-ink hover:border-(--color-blue) hover:bg-white hover:shadow-[inset_0_-3px_0_var(--color-blue-deep)]; }
+
   .tag { @apply inline-block rounded-xs bg-[#075f96] px-[.55rem] py-[.2rem] text-[1rem] text-white; }
   /* image containers: the label shows until a file exists at the path */
   .slot {

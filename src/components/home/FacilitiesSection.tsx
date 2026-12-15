@@ -12,8 +12,8 @@ export default async function FacilitiesSection() {
     <section className="border-b border-line py-[clamp(3rem,6vw,5rem)]" id="industries" aria-labelledby="supply-title">
       <div className="wrap">
         <div className="mb-14 grid grid-cols-[1fr_1fr] items-center tab:grid-cols-[minmax(0,1fr)] tab:gap-5">
-          <h2 className="text-[clamp(2.4rem,5vw,3.9rem)]" id="supply-title">
-            Supporting a Wide <span className="block text-red">Range of Industries</span>
+          <h2 className="text-[clamp(2.4rem,5vw,3.9rem)] text-(--color-ink)" id="supply-title">
+            Supporting a Wide <span className="block">Range of Industries</span>
           </h2>
           <p className="flex items-center self-stretch border-l-2 border-line pl-10 text-[1.15rem] tab:border-l-0 tab:pl-0">
             Our industrial raw materials support manufacturers across different sectors, helping them meet their production needs with dependable sourcing and product solutions.

@@ -60,7 +60,6 @@ export default async function SlugPage({ params }: PageProps) {
       { "@type": "ListItem", position: 2, name: item.title ?? slug, item: `${SITE_URL}/${slug}` },
     ],
   };
-console.log(pkg);
   return (
     <>
       <JsonLd schema={breadcrumbSchema} />
