@@ -13,7 +13,9 @@ export function generateMetadata(): Promise<Metadata> {
   );
 }
 
-export default async function ProductDetailsPage() {
+export default async function ProductDetailsPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+  const { type } = await searchParams;
   const packages = (await fetchAPI<PackageItem[]>("package")) ?? [];
-  return <ProductList packages={packages} />;
+  const initial = packages.some((p) => p.slug === type) ? type : "all";
+  return <ProductList packages={packages} initialFilter={initial} />;
 }

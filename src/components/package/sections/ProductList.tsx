@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { theme, type PackageItem } from "../theme";
 
-export default function ProductList({ packages }: { packages: PackageItem[] }) {
-  const [filter, setFilter] = useState("all");
+export default function ProductList({ packages, initialFilter = "all" }: { packages: PackageItem[]; initialFilter?: string }) {
+  const [filter, setFilter] = useState(initialFilter);
   const [open, setOpen] = useState<{ type: string; title: string; text: string } | null>(null);
   const [shown, setShown] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
