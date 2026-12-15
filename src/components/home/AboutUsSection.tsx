@@ -33,7 +33,7 @@ export default async function AboutUsSection() {
         <div>
 
           <p className="mb-3 text-[.95rem] text-blue-deep">{data.title}</p>
-       <h2 id="about-title">
+       <h2 id="about-title" className="mb-5">
        {data.subtitle}
       </h2>
 
