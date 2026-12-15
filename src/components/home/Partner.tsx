@@ -45,7 +45,7 @@ export default async function Partner() {
     </p>
   </li>
   <li className="grid grid-cols-[200px_1fr] gap-4 border-b border-line py-[1.1rem] phone:grid-cols-[minmax(0,1fr)]">
-    <b className="font-head">Quality and compliant materials:</b>
+    <b className="font-head">Quality and compliant materials</b>
     <p>
       Supplying raw materials supported by essential compliance documentation,
       including certifications such as OEKO-TEX® ECO PASSPORT and ZDHC MRSL
@@ -53,7 +53,7 @@ export default async function Partner() {
     </p>
   </li>
   <li className="grid grid-cols-[200px_1fr] gap-4 border-b border-line py-[1.1rem] phone:grid-cols-[minmax(0,1fr)]">
-    <b className="font-head">Customer-centric solutions:</b>
+    <b className="font-head">Customer-centric solutions</b>
     <p>
       Recommendations tailored to your products, manufacturing processes and
       specific industry requirements
