@@ -18,7 +18,7 @@ export default async function AboutSection() {
   // CMS unreachable / block missing → skip the section instead of crashing.
   if (!data) return null;
 
-  const phoneNumber = siteRegulars?.whatsapp_a || contact.phone;
+  const phoneNumber = siteRegulars?.whatsapp_a;
   const featured = HIGHLIGHTS[0];
 
   return (
