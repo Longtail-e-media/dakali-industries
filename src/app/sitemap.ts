@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [header, footer] = await Promise.all([getMenuItems(1), getMenuItems(2)]);
   const flatten = (items: NavItem[]): NavItem[] => items.flatMap(i => [i, ...flatten(i.subLinks ?? [])]);
   const menuPaths = [...flatten(header), ...flatten(footer)]
-    .filter(i => i.link && String(i.linktype) !== '1' && !/^(https?:|#|mailto:|tel:)/.test(i.link))
+    .filter(i => i.link && String(i.linktype) !== '1' && !/^(https?:|\/?#|mailto:|tel:)/.test(i.link))
     .map(i => '/' + i.link.replace(/^\//, ''));
   const staticPages: MetadataRoute.Sitemap = ['', ...menuPaths].map(path => ({
     url: `${BASE_URL}${path === '/' ? '' : path}`,

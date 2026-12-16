@@ -5,19 +5,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NavItem } from "@/types";
+import Icon from "./Icon";
 
 interface NavbarClientProps {
   menu?: NavItem[];
   logoUrl?: string;
   phone: string;
   email: string;
+  social?: { title: string; url: string; icon: string | null }[];
   children?: React.ReactNode;
 }
 
 const linkClass =
   "block border-b-2 border-transparent py-2 font-head text-[.92rem]/[normal] font-semibold text-ink no-underline hover:border-red aria-[current]:border-blue aria-[current]:text-blue-deep";
 
-export default function NavbarClient({ menu = [], phone, email,logoUrl, children }: NavbarClientProps) {
+export default function NavbarClient({ menu = [], phone, email, social = [], logoUrl, children }: NavbarClientProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -28,8 +30,17 @@ export default function NavbarClient({ menu = [], phone, email,logoUrl, children
           <span className="phone:hidden">
             Industrial raw materials, Nepal. Since <span className="mono">2058 BS</span>
           </span>
-          <span className="mono">
-            <a className="ml-6 text-white no-underline phone:ml-0" href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>
+          <span className="mono ml-auto flex flex-wrap items-center justify-end">
+            <span className="flex items-center gap-3">
+              {social.map(({ title, url, icon }) =>
+                url && icon ? (
+                  <a key={title} className="text-white no-underline" href={url} target="_blank" rel="noopener noreferrer" aria-label={title}>
+                    <Icon name={icon} />
+                  </a>
+                ) : null,
+              )}
+            </span>
+            <a className="ml-6 text-white no-underline phone:ml-3" href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>
             <a className="ml-6 text-white no-underline" href={`mailto:${email}`}>{email}</a>
           </span>
         </div>
