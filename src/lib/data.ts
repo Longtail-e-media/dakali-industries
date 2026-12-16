@@ -118,7 +118,7 @@ export async function findArticleBySlug(slug: string): Promise<any | null> {
   const articles = await getArticles();
   return articles?.find((item: any) => item.slug === slug) ?? null;
 }
-export async function findArticleById(id: string): Promise<string | null> {
+export async function findArticleById(id: string): Promise<any | null> {
   const articles = await getArticles();
   return articles?.find((item: { id: string }) => item.id === id) ?? null;
 }

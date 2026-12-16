@@ -20,14 +20,11 @@ const h3 = "mb-2 text-[1.05rem]";
 const link = "text-yellow wrap-anywhere";
 
 export default async function Footer() {
-  const [footerMenu, headerMenu, siteRegulars, virtualTour] = await Promise.all([
+  const [menuItems, siteRegulars, virtualTour] = await Promise.all([
     getMenuItems(2),
-    getMenuItems(1),
     getSiteRegulars(),
     getVirtualTour<any>(),
   ]);
-
-  const menuItems = footerMenu.length ? footerMenu : headerMenu; // CMS footer menu may be empty
 
   // The tour endpoint returns [] until the CMS has one configured.
   const hasVirtualTour = Array.isArray(virtualTour)
@@ -103,24 +100,26 @@ export default async function Footer() {
           </div>
         </div>
 
-        <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-[#ffffff26] py-5 text-[.85rem]">
+        <div className={`wrap flex flex-wrap ${menuItems.length ? "justify-between" : "justify-center text-center"} gap-x-8 gap-y-3 border-t border-[#ffffff26] py-5 text-[.85rem]`}>
           <span>
             {copyright} | Developed By{" "}
             <a href="https://longtail.info/" className="text-white no-underline" target="_blank" rel="noopener">
               Longtail e-media
             </a>
           </span>
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {menuItems.map((item) => (
-                <li key={item.id}>
-                  <a className="text-white no-underline hover:text-yellow" href={item.link}>
-                    {item.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {menuItems.length > 0 && (
+            <nav aria-label="Footer">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {menuItems.map((item) => (
+                  <li key={item.id}>
+                    <a className="text-white no-underline hover:text-yellow" href={item.link}>
+                      {item.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
       </footer>
 

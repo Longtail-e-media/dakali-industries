@@ -6,8 +6,9 @@ import { DecorativeGlow } from "@/components/ui/DecorativeBlobs";
 import { contact } from "@/config/site";
 
 export default async function Partner() {
-    const data = await findArticleById("10");
+    const data = await findArticleById("7");
       const clientlogo = await getSocialGroup(3);
+      console.log(data);
   return (
 <>
 <section className="border-b border-line py-[clamp(3rem,6vw,5rem)]">
@@ -35,40 +36,7 @@ export default async function Partner() {
         </div>
       </div>
 
-<ul className="border-t border-line">
-  <li className="grid grid-cols-[200px_1fr] gap-4 border-b border-line py-[1.1rem] phone:grid-cols-[minmax(0,1fr)]">
-    <b className="font-head">Technical expertise and application support:</b>
-    <p>
-      Guidance in selecting the right grades and formulations based on your
-      production requirements, along with technical assistance to help achieve
-      optimal performance and efficiency with our products
-    </p>
-  </li>
-  <li className="grid grid-cols-[200px_1fr] gap-4 border-b border-line py-[1.1rem] phone:grid-cols-[minmax(0,1fr)]">
-    <b className="font-head">Quality and compliant materials</b>
-    <p>
-      Supplying raw materials supported by essential compliance documentation,
-      including certifications such as OEKO-TEX® ECO PASSPORT and ZDHC MRSL
-      conformance{" "}
-    </p>
-  </li>
-  <li className="grid grid-cols-[200px_1fr] gap-4 border-b border-line py-[1.1rem] phone:grid-cols-[minmax(0,1fr)]">
-    <b className="font-head">Customer-centric solutions</b>
-    <p>
-      Recommendations tailored to your products, manufacturing processes and
-      specific industry requirements
-    </p>
-  </li>
-  <li className="grid grid-cols-[200px_1fr] gap-4 border-b border-line py-[1.1rem] phone:grid-cols-[minmax(0,1fr)]">
-    <b className="font-head">Reliable supply network</b>
-    <p>
-      A distribution network supported by strategically located warehouses in
-      Bhaisepati, Lalitpur and Bharatpur, Chitwan, ensuring convenient access to
-      materials and a dependable supply chain.
-    </p>
-  </li>
-</ul>
-
+      {data?.content && <div dangerouslySetInnerHTML={{ __html: data.content }} />}
     </div>
     <div className="mt-8 grid grid-cols-6 gap-4 nav:grid-cols-3 phone:grid-cols-[1fr_1fr]">
       {clientlogo?.items?.map((item: any, i: number) => (
