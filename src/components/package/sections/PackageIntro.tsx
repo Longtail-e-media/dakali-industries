@@ -96,18 +96,21 @@ export default function PackageIntro({
                       </span>
                       <h2 className={t.text} id={`${p.slug}-title`}>{p.title}</h2>
                     </div>
-                    {p.description && <p className="mt-4 text-[1.2rem]/[1.6]">{p.description}</p>}
-                    <Link
-                      href={`/products/details?type=${encodeURIComponent(p.slug)}`}
-                      className={`mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2 font-head text-[.95rem] font-semibold text-white no-underline hover:opacity-90 ${t.solid}`}
-                    >
-                      View {p.title} list
-                      <span aria-hidden="true">→</span>
-                    </Link>
+                    {p.description && <div className="mt-4 text-[1.1rem]/[1.6] [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-3 [&_ul]:list-disc [&_ul]:pl-5" dangerouslySetInnerHTML={{ __html: p.description }} />}
+
+                    {!!p.product?.length && (
+                      <Link
+                        href={`/products/details?type=${encodeURIComponent(p.slug)}`}
+                        className={`mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2 font-head text-[.95rem] font-semibold text-white no-underline hover:opacity-90 ${t.solid}`}
+                      >
+                        View {p.title} list
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                   </div>
                   <div className="grid content-center gap-4 p-[clamp(1.5rem,3.5vw,2.75rem)]">
                     <h3 className="text-[.8rem] tracking-[.08em] text-muted uppercase">{p.sub_title?.trim() || "Business use"}</h3>
-                    {p.brief && <p className="text-[1.2rem]/[1.6]">{p.brief}</p>}
+                    {p.brief && <div className="text-[1.2rem]/[1.6] [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-3 [&_ul]:list-disc [&_ul]:pl-5" dangerouslySetInnerHTML={{ __html: p.brief }} />}
                     {!!p.tag?.length && (
                       <ul className="flex flex-wrap gap-2">
                         {p.tag.map((x) => (
