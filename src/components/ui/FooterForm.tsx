@@ -67,7 +67,7 @@ export default function FooterForm() {
       );
       if (!res.ok) throw new Error();
       reset();
-      setStatus({ ok: true, text: "Thank you. Your inquiry has been sent." });
+      setStatus({ ok: true, text: "Thank you for contacting Dakali Industrial Marketing. We have received your inquiry/support request and our team will get back to you shortly." });
       setTimeout(() => setStatus(null), 5000);
     } catch {
       setStatus({
@@ -124,7 +124,7 @@ export default function FooterForm() {
         size={typeof window !== "undefined" && window.innerWidth < 400 ? "compact" : "normal"}
       /> }
       {status && (
-        <p className={`font-semibold ${status.ok ? "" : "text-[#b91c1c]"}`} role="status">
+        <p className={`font-semibold bg-green-50 px-3 py-1.5  ${status.ok ? "" : "text-[#b91c1c]"}`} role="status">
           {status.text}
         </p>
       )}

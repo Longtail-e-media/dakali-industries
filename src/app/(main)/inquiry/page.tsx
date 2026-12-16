@@ -64,7 +64,7 @@ export default function Page() {
   const onSubmit = async (data: FormData) => {
     if (data.website) {
       // honeypot filled: pretend success
-      setStatus({ ok: true, text: "Thank you. Your inquiry has been sent." });
+      setStatus({ ok: true, text: "Thank you for contacting Dakali Industrial Marketing Pvt. Ltd. We have received your inquiry successfully. Our team will review your requirements and get in touch with you shortly." });
       return;
     }
     if (!token) {
@@ -86,7 +86,7 @@ export default function Page() {
       const body = await res.json().catch(() => null);
       if (!res.ok || body?.status !== "success") throw new Error();
       reset();
-      setStatus({ ok: true, text: "Thank you. Your inquiry has been sent." });
+      setStatus({ ok: true, text: "Thank you for contacting Dakali Industrial Marketing Pvt. Ltd. We have received your inquiry successfully. Our team will review your requirements and get in touch with you shortly." });
       setFade(false);
       setTimeout(() => setFade(true), 4000); // start fading
       setTimeout(() => setStatus(null), 5000); // then remove
@@ -110,7 +110,7 @@ export default function Page() {
       <h1 className="text-[clamp(1.6rem,3vw,2.25rem)]">
         Let&apos;s Support Your Next Production Requirement.
       </h1>
-      <p className="mb-7 mt-2 text-muted">
+      <p className="mb-7 mt-2 text-muted ">
         Looking for the right industrial raw materials for your business? Get in
         touch with our team to discuss your requirements, explore suitable
         products and find reliable supply solutions.
@@ -195,7 +195,7 @@ export default function Page() {
         />}
         {status && (
           <p
-            className={`font-semibold transition-opacity duration-1000 ${status.ok ? "" : "text-[#b91c1c]"} ${fade ? "opacity-0" : ""}`}
+            className={`font-semibold transition-opacity bg-green-50 px-3 py-1.5  duration-1000 ${status.ok ? "" : "text-[#b91c1c]"} ${fade ? "opacity-0" : ""}`}
             role="status"
           >
             {status.text}

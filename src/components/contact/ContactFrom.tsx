@@ -96,9 +96,8 @@ export default function ContactFrom() {
       {submitSuccess ? (
         <div className="text-center" role="alert">
           <h4 className="mb-3 text-xl font-medium">Thank you!</h4>
-          <p className="mb-6 text-muted">
-            Your message has been sent successfully. We will get back to you
-            soon.
+          <p className="mb-6 text-muted bg-green-50 px-3 py-1.5">
+           Thank you for contacting Dakali Industrial Marketing. We have received your inquiry/support request and our team will get back to you shortly.
           </p>
           <button
             onClick={() => setSubmitSuccess(false)}

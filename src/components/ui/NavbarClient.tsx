@@ -17,7 +17,7 @@ interface NavbarClientProps {
 }
 
 const linkClass =
-  "block border-b-2 border-transparent py-2 font-head text-[.92rem]/[normal] font-semibold text-ink no-underline hover:border-red aria-[current]:border-blue aria-[current]:text-blue-deep";
+  "block border-b-2 border-transparent py-2 font-head text-[.92rem]/[normal] font-semibold text-ink no-underline hover:border-(--color-blue) aria-[current]:border-blue aria-[current]:text-blue-deep";
 
 export default function NavbarClient({ menu = [], phone, email, social = [], logoUrl, children }: NavbarClientProps) {
   const [open, setOpen] = useState(false);
